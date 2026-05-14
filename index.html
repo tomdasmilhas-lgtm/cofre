@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B1A24">
+<title>Cofre · Tom das Milhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0B1A24;
+  --navy2:#0f2232;
+  --navy3:#132840;
+  --gold:#C8A45C;
+  --gold2:#dbb978;
+  --golddim:rgba(200,164,92,.13);
+  --goldborder:rgba(200,164,92,.22);
+  --white:#fff;
+  --off:#F5F5F5;
+  --gray:#8a9db5;
+  --gray2:#b0bfce;
+  --dark:#111;
+  --red:#e74c3c;
+  --reddim:rgba(231,76,60,.12);
+  --green:#27ae60;
+  --greendim:rgba(39,174,96,.12);
+  --radius:14px;
+  --radius-sm:9px;
+  --transition:.18s ease;
+}
+html,body{height:100%;background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--goldborder);border-radius:2px}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(11,26,36,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--goldborder);
+  padding:14px 18px 12px;
+  display:flex;align-items:center;gap:12px;
+}
+.logo-mark{
+  width:38px;height:38px;border-radius:9px;
+  background:var(--golddim);border:1px solid var(--goldborder);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.logo-mark svg{width:22px;height:22px}
+.brand h1{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--gold);letter-spacing:2px;line-height:1.1}
+.brand p{font-size:9px;letter-spacing:3px;color:var(--gray);text-transform:uppercase;margin-top:1px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{background:var(--golddim);border:1px solid var(--goldborder);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
+.hdr-btn{
+  background:transparent;border:1px solid var(--goldborder);border-radius:8px;
+  padding:7px 11px;color:var(--gray2);font-size:13px;cursor:pointer;
+  transition:color var(--transition),border-color var(--transition);
+  white-space:nowrap;
+}
+.hdr-btn:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ── BOTTOM NAV (mobile) ── */
+.bottom-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:rgba(11,26,36,.96);backdrop-filter:blur(20px);
+  border-top:1px solid var(--goldborder);
+  padding:8px 0 max(8px, env(safe-area-inset-bottom));
+  grid-template-columns:1fr 1fr;
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 0;background:none;border:none;cursor:pointer;
+  color:var(--gray);font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;transition:color var(--transition);
+}
+.bnav-btn.active,.bnav-btn:hover{color:var(--gold)}
+.bnav-icon{font-size:20px;line-height:1}
+
+/* ── MAIN ── */
+main{max-width:720px;margin:0 auto;padding:24px 16px 100px}
+
+/* ── VIEWS ── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── SECTION LABEL ── */
+.section-lbl{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.section-lbl span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:nowrap}
+.section-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--goldborder),transparent)}
+
+/* ── CARD BASE ── */
+.card{
+  background:var(--navy2);border:1px solid var(--goldborder);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:14px;
+  position:relative;transition:border-color var(--transition);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.6;
+}
+.card:hover{border-color:rgba(200,164,92,.4)}
+
+/* ── ADD FORM ── */
+.add-card{padding:22px 18px 18px}
+.add-card h2{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-bottom:18px;letter-spacing:.5px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.fg label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);font-weight:500}
+.fg input,.fg textarea,.fg select{
+  background:rgba(255,255,255,.04);border:1px solid rgba(200,164,92,.14);
+  border-radius:var(--radius-sm);padding:12px 14px;
+  color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;
+  outline:none;transition:border-color var(--transition),background var(--transition);
+  width:100%;-webkit-appearance:none;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(200,164,92,.06)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(138,157,181,.5)}
+.fg select option{background:var(--navy3);color:var(--white)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── CRED BUILDER ── */
+.cred-builder{
+  background:rgba(0,0,0,.2);border:1px solid rgba(200,164,92,.1);
+  border-radius:var(--radius-sm);padding:16px;margin-bottom:16px;
+}
+.cred-builder h3{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.cred-entry{
+  background:rgba(255,255,255,.03);border:1px solid rgba(200,164,92,.08);
+  border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;position:relative;
+}
+.cred-entry .fg{margin-bottom:10px}
+.cred-entry .fg:last-of-type{margin-bottom:0}
+.btn-rm-entry{
+  position:absolute;top:10px;right:10px;
+  background:var(--reddim);border:1px solid rgba(231,76,60,.2);
+  border-radius:6px;width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--red);font-size:14px;transition:background var(--transition);
+}
+.btn-rm-entry:hover{background:rgba(231,76,60,.25)}
+.btn-add-cred{
+  width:100%;background:transparent;border:1px dashed rgba(200,164,92,.28);
+  border-radius:var(--radius-sm);padding:11px;
+  color:var(--gold);font-family:'DM Sans',sans-serif;font-size:13px;
+  letter-spacing:.5px;cursor:pointer;transition:all var(--transition);
+}
+.btn-add-cred:hover{background:var(--golddim);border-color:var(--gold)}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  background:linear-gradient(135deg,#c8a45c,#dbb978,#c8a45c);
+  border:none;border-radius:var(--radius-sm);
+  padding:14px 24px;color:var(--dark);
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:opacity var(--transition),transform .1s;
+  width:100%;
+}
+.btn-primary:hover{opacity:.9}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{
+  background:transparent;border:1px solid var(--goldborder);
+  border-radius:var(--radius-sm);padding:13px 20px;
+  color:var(--gold);font-family:'DM Sans',sans-serif;font-size:13px;
+  cursor:pointer;transition:all var(--transition);width:100%;margin-top:10px;
+}
+.btn-secondary:hover{background:var(--golddim)}
+.form-btns{display:flex;flex-direction:column;gap:0;margin-top:18px}
+
+/* ── SEARCH ── */
+.search-wrap{position:relative;margin-bottom:18px}
+.search-wrap input{
+  width:100%;background:var(--navy2);border:1px solid var(--goldborder);
+  border-radius:var(--radius-sm);padding:13px 16px 13px 44px;
+  color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;
+  outline:none;transition:border-color var(--transition);
+}
+.search-wrap input:focus{border-color:rgba(200,164,92,.5)}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:17px;pointer-events:none}
+
+/* ── CLIENT CARDS ── */
+.client-card{margin-bottom:12px}
+.client-hdr{
+  display:flex;align-items:center;gap:13px;padding:16px;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+}
+.avatar{
+  width:44px;height:44px;border-radius:11px;flex-shrink:0;
+  background:var(--golddim);border:1px solid var(--goldborder);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--gold);
+}
+.ci-name{font-size:15px;font-weight:600;color:var(--white);line-height:1.2}
+.ci-meta{font-size:12px;color:var(--gray);margin-top:2px}
+.ci-tag{
+  background:var(--golddim);border:1px solid var(--goldborder);
+  border-radius:14px;padding:3px 10px;font-size:10px;color:var(--gold);
+  letter-spacing:.5px;white-space:nowrap;margin-left:auto;flex-shrink:0;
+}
+.chevron{color:var(--gray);font-size:11px;transition:transform .25s;margin-left:6px;flex-shrink:0}
+.client-card.open .chevron{transform:rotate(180deg)}
+
+/* ── CRED LIST ── */
+.cred-list{display:none;padding:0 16px 16px}
+.client-card.open .cred-list{display:block}
+.cred-divider{height:1px;background:rgba(200,164,92,.1);margin-bottom:12px}
+
+.cred-item{
+  background:rgba(0,0,0,.2);border:1px solid rgba(200,164,92,.08);
+  border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;
+}
+.cred-item:last-child{margin-bottom:0}
+.cred-site{font-size:13px;font-weight:600;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cred-site span{flex:1}
+.cred-field{margin-bottom:8px}
+.cred-field:last-child{margin-bottom:0}
+.cf-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+.cf-val{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);border-radius:7px;padding:9px 12px;
+}
+.cf-text{flex:1;font-size:14px;color:var(--white);word-break:break-all}
+.cf-text.masked{letter-spacing:4px;color:var(--gray)}
+.btn-ico{
+  background:none;border:none;cursor:pointer;
+  color:var(--gray);font-size:16px;padding:2px;
+  transition:color var(--transition);flex-shrink:0;
+}
+.btn-ico:hover{color:var(--gold)}
+.btn-cp{
+  background:rgba(200,164,92,.1);border:1px solid var(--goldborder);
+  border-radius:6px;padding:5px 10px;font-size:11px;color:var(--gray2);
+  cursor:pointer;letter-spacing:.5px;transition:all var(--transition);
+  white-space:nowrap;flex-shrink:0;font-family:'DM Sans',sans-serif;
+}
+.btn-cp:hover{color:var(--gold);border-color:var(--gold)}
+.btn-cp.ok{color:var(--green);border-color:var(--green);background:var(--greendim)}
+
+/* card footer actions */
+.card-footer{
+  display:none;border-top:1px solid rgba(200,164,92,.08);
+  padding:12px 16px;background:rgba(0,0,0,.15);
+  justify-content:flex-end;gap:8px;
+}
+.client-card.open .card-footer{display:flex}
+.btn-del{
+  background:var(--reddim);border:1px solid rgba(231,76,60,.2);
+  border-radius:7px;padding:8px 14px;color:var(--red);
+  font-size:12px;cursor:pointer;transition:all var(--transition);
+  font-family:'DM Sans',sans-serif;letter-spacing:.5px;
+}
+.btn-del:hover{background:rgba(231,76,60,.22)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:56px 20px;color:var(--gray)}
+.empty-ico{font-size:44px;margin-bottom:14px;opacity:.4}
+.empty p{font-size:14px;letter-spacing:.5px;line-height:1.7}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy3);border:1px solid var(--goldborder);
+  border-radius:10px;padding:12px 20px;
+  font-size:13px;color:var(--gold);letter-spacing:.5px;
+  z-index:999;opacity:0;transition:all .3s;white-space:nowrap;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  align-items:flex-end;justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:var(--navy2);border:1px solid var(--goldborder);
+  border-radius:20px 20px 0 0;padding:24px 20px max(24px,env(safe-area-inset-bottom));
+  width:100%;max-width:480px;max-height:90vh;overflow-y:auto;
+}
+.modal-handle{width:36px;height:4px;background:var(--goldborder);border-radius:2px;margin:0 auto 20px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-bottom:18px}
+.modal-box .fg{margin-bottom:12px}
+.modal-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+
+/* ── DESKTOP adjustments ── */
+@media(min-width:600px){
+  main{padding:32px 24px 80px}
+  .row2{grid-template-columns:1fr 1fr}
+  .form-btns{flex-direction:row}
+  .btn-primary,.btn-secondary{width:auto}
+  .btn-secondary{margin-top:0}
+  .cred-entry{padding:16px}
+  .modal-box{border-radius:20px;max-height:80vh;margin-bottom:40px}
+  .modal-overlay{align-items:center}
+}
+@media(max-width:599px){
+  .bottom-nav{display:grid}
+  .hdr-btn.desktop-only{display:none}
+}
+@media(min-width:600px){
+  .bottom-nav{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24" fill="none">
+      <text x="1" y="18" font-family="serif" font-size="13" font-weight="bold" fill="#C8A45C" letter-spacing=".5">T</text>
+      <text x="8" y="18" font-family="serif" font-size="13" font-weight="bold" fill="#C8A45C">M</text>
+      <path d="M6 10 L12 7 L15 10 L12 11.5Z" fill="#C8A45C" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="brand">
+    <h1>TOM DAS MILHAS</h1>
+    <p>Cofre de Senhas</p>
+  </div>
+  <div class="hdr-right">
+    <span class="pill" id="statsLabel">0 cadastros</span>
+    <button class="hdr-btn desktop-only" onclick="exportData()">⬇ Exportar</button>
+  </div>
+</header>
+
+<!-- BOTTOM NAV (mobile only) -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" id="nav-list" onclick="switchView('list')">
+    <span class="bnav-icon">🗝️</span>
+    Acessos
+  </button>
+  <button class="bnav-btn" id="nav-add" onclick="switchView('add')">
+    <span class="bnav-icon">＋</span>
+    Adicionar
+  </button>
+</nav>
+
+<main>
+
+  <!-- VIEW: LIST -->
+  <div class="view active" id="view-list">
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="searchInput" placeholder="Buscar nome, site, usuário…" oninput="renderClients()" autocomplete="off">
+    </div>
+
+    <div class="section-lbl"><span>Cadastros</span></div>
+
+    <div id="clientsGrid">
+      <div class="empty">
+        <div class="empty-ico">🗝️</div>
+        <p>Nenhum acesso cadastrado ainda.<br>Toque em <strong style="color:var(--gold)">Adicionar</strong> para começar.</p>
+      </div>
+    </div>
+
+    <!-- desktop export -->
+    <div style="text-align:center;margin-top:8px;display:none" id="exportWrap">
+      <button class="hdr-btn" onclick="exportData()">⬇ Exportar JSON</button>
+    </div>
+  </div>
+
+  <!-- VIEW: ADD -->
+  <div class="view" id="view-add">
+    <div class="card add-card">
+      <h2>✦ Novo Cadastro</h2>
+
+      <div class="row2">
+        <div class="fg">
+          <label>Nome / Titular</label>
+          <input type="text" id="inp-name" placeholder="Ex: João Silva" autocomplete="off">
+        </div>
+        <div class="fg">
+          <label>Categoria</label>
+          <select id="inp-tag">
+            <option value="">Selecione…</option>
+            <option>Cliente</option>
+            <option>Pessoal</option>
+            <option>Empresa</option>
+            <option>Parceiro</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cred-builder">
+        <h3>✦ Credenciais de Acesso</h3>
+        <div id="cred-inputs"></div>
+        <button class="btn-add-cred" onclick="addCredEntry()">+ Adicionar linha de acesso</button>
+      </div>
+
+      <div class="form-btns">
+        <button class="btn-primary" onclick="saveClient()">Salvar Cadastro</button>
+        <button class="btn-secondary" onclick="clearForm()">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL: editar senha (mobile friendly) -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Editar Acesso</div>
+    <div id="modal-content"></div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="saveEdit()">Salvar</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const KEY = 'tom_cofre_v3';
+let db = [];
+let editCtx = null; // {cid, idx}
+
+try { db = JSON.parse(localStorage.getItem(KEY)) || []; } catch{}
+
+function persist(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+
+// ── VIEW SWITCH ───────────────────────────────────────────────
+function switchView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.getElementById('nav-'+v).classList.add('active');
+  if(v==='add') setTimeout(()=>document.getElementById('inp-name').focus(),150);
+}
+
+// ── FORM ──────────────────────────────────────────────────────
+let entryCount = 0;
+
+function addCredEntry(vals={}){
+  entryCount++;
+  const wrap = document.getElementById('cred-inputs');
+  const div = document.createElement('div');
+  div.className = 'cred-entry';
+  div.id = 'entry_'+entryCount;
+  div.innerHTML = `
+    <button class="btn-rm-entry" onclick="this.parentElement.remove()" aria-label="Remover">×</button>
+    <div class="fg"><label>Local / Site / App</label>
+      <input type="text" placeholder="Ex: Hotmart, Instagram, Gmail…" value="${esc(vals.local||'')}" autocomplete="off"></div>
+    <div class="fg"><label>E-mail</label>
+      <input type="email" placeholder="email@exemplo.com" value="${esc(vals.email||'')}" autocomplete="off"></div>
+    <div class="fg"><label>Usuário / Login</label>
+      <input type="text" placeholder="Usuário ou apelido" value="${esc(vals.user||'')}" autocomplete="off"></div>
+    <div class="fg"><label>Senha</label>
+      <input type="text" placeholder="Senha" value="${esc(vals.pass||'')}" autocomplete="new-password"></div>
+  `;
+  wrap.appendChild(div);
+  div.querySelector('input').focus();
+}
+
+function getEntries(){
+  return Array.from(document.querySelectorAll('.cred-entry')).map(e=>{
+    const ins = e.querySelectorAll('input');
+    return { local:ins[0].value.trim(), email:ins[1].value.trim(), user:ins[2].value.trim(), pass:ins[3].value };
+  }).filter(c=>c.local||c.email||c.user||c.pass);
+}
+
+function saveClient(){
+  const name = document.getElementById('inp-name').value.trim();
+  const tag  = document.getElementById('inp-tag').value;
+  if(!name){ showToast('⚠ Informe o nome'); return; }
+  const creds = getEntries();
+  db.push({id:Date.now(), name, tag, creds});
+  persist();
+  clearForm();
+  updateStats();
+  renderClients();
+  showToast('✓ Cadastro salvo!');
+  switchView('list');
+}
+
+function clearForm(){
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-tag').value='';
+  document.getElementById('cred-inputs').innerHTML='';
+  entryCount=0;
+  addCredEntry();
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function renderClients(){
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  const grid = document.getElementById('clientsGrid');
+  const exp = document.getElementById('exportWrap');
+
+  let list = db.filter(c=>{
+    if(!q) return true;
+    return [c.name,c.tag,...(c.creds||[]).map(x=>x.local+x.email+x.user)].join(' ').toLowerCase().includes(q);
+  });
+
+  if(!list.length){
+    grid.innerHTML=`<div class="empty"><div class="empty-ico">🗝️</div><p>${q?'Nenhum resultado para "'+q+'".':'Nenhum acesso cadastrado ainda.<br>Toque em <strong style="color:var(--gold)">Adicionar</strong> para começar.'}</p></div>`;
+    if(exp) exp.style.display='none';
+    return;
+  }
+  if(exp) exp.style.display = db.length > 0 ? 'block' : 'none';
+
+  grid.innerHTML = list.map(c=>buildCard(c)).join('');
+}
+
+function buildCard(c){
+  const init = c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const n = (c.creds||[]).length;
+
+  const credHtml = n===0
+    ? `<p style="color:var(--gray);font-size:13px;text-align:center;padding:10px 0">Sem credenciais cadastradas.</p>`
+    : (c.creds||[]).map((cr,i)=>`
+      <div class="cred-item">
+        <div class="cred-site">
+          <span>${esc(cr.local)||'—'}</span>
+          <button class="btn-del" style="padding:4px 10px;font-size:11px" onclick="deleteCred(${c.id},${i})">🗑</button>
+        </div>
+        ${cr.email?`
+        <div class="cred-field">
+          <div class="cf-label">E-mail</div>
+          <div class="cf-val">
+            <span class="cf-text">${esc(cr.email)}</span>
+            <button class="btn-cp" onclick="cp(this,'${esc(cr.email)}')">COPIAR</button>
+          </div>
+        </div>`:''}
+        ${cr.user?`
+        <div class="cred-field">
+          <div class="cf-label">Usuário</div>
+          <div class="cf-val">
+            <span class="cf-text">${esc(cr.user)}</span>
+            <button class="btn-cp" onclick="cp(this,'${esc(cr.user)}')">COPIAR</button>
+          </div>
+        </div>`:''}
+        ${cr.pass?`
+        <div class="cred-field">
+          <div class="cf-label">Senha</div>
+          <div class="cf-val">
+            <span class="cf-text masked" id="pw_${c.id}_${i}" data-v="${esc(cr.pass)}">••••••••</span>
+            <button class="btn-ico" onclick="togglePw(${c.id},${i})" aria-label="Ver senha">👁</button>
+            <button class="btn-cp" onclick="cp(this,'${esc(cr.pass)}')">COPIAR</button>
+          </div>
+        </div>`:''}
+      </div>
+    `).join('');
+
+  return `
+    <div class="card client-card" id="card_${c.id}">
+      <div class="client-hdr" onclick="toggleCard(${c.id})">
+        <div class="avatar">${init}</div>
+        <div style="flex:1;min-width:0">
+          <div class="ci-name">${esc(c.name)}</div>
+          <div class="ci-meta">${n} credencial${n!==1?'is':''}</div>
+        </div>
+        ${c.tag?`<span class="ci-tag">${esc(c.tag)}</span>`:''}
+        <span class="chevron">▼</span>
+      </div>
+      <div class="cred-list">
+        <div class="cred-divider"></div>
+        ${credHtml}
+      </div>
+      <div class="card-footer">
+        <button class="btn-del" onclick="deleteClient(${c.id})">🗑 Remover cadastro</button>
+      </div>
+    </div>`;
+}
+
+function toggleCard(id){
+  document.getElementById('card_'+id).classList.toggle('open');
+}
+
+// ── PASSWORD TOGGLE ───────────────────────────────────────────
+function togglePw(cid,idx){
+  const el = document.getElementById(`pw_${cid}_${idx}`);
+  if(!el) return;
+  const isHidden = el.classList.contains('masked');
+  el.textContent = isHidden ? el.dataset.v : '••••••••';
+  el.classList.toggle('masked', !isHidden);
+}
+
+// ── COPY ──────────────────────────────────────────────────────
+function cp(btn, val){
+  // decode html entities back
+  const txt = val.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = btn.textContent;
+    btn.textContent='✓';
+    btn.classList.add('ok');
+    setTimeout(()=>{ btn.textContent=old; btn.classList.remove('ok'); }, 1500);
+  }).catch(()=> showToast('Não foi possível copiar'));
+}
+
+// ── DELETE ────────────────────────────────────────────────────
+function deleteClient(id){
+  if(!confirm('Remover este cadastro completo?')) return;
+  db = db.filter(c=>c.id!==id);
+  persist(); renderClients(); updateStats();
+  showToast('Cadastro removido');
+}
+
+function deleteCred(cid,idx){
+  if(!confirm('Remover esta credencial?')) return;
+  const c = db.find(x=>x.id===cid);
+  if(!c) return;
+  c.creds.splice(idx,1);
+  persist(); renderClients();
+  showToast('Credencial removida');
+}
+
+// ── STATS ──────────────────────────────────────────────────────
+function updateStats(){
+  const n=db.length;
+  document.getElementById('statsLabel').textContent = n+(n===1?' cadastro':' cadastros');
+}
+
+// ── TOAST ──────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ── EXPORT ─────────────────────────────────────────────────────
+function exportData(){
+  const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='tom-cofre-backup.json';
+  a.click();
+  showToast('✓ Backup exportado');
+}
+
+// ── MODAL ──────────────────────────────────────────────────────
+function closeModal(e){
+  if(!e || e.target===document.getElementById('modal')){
+    document.getElementById('modal').classList.remove('open');
+    editCtx=null;
+  }
+}
+
+// ── ESCAPE ─────────────────────────────────────────────────────
+function esc(s){
+  if(!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ── INIT ───────────────────────────────────────────────────────
+clearForm();
+renderClients();
+updateStats();
+
+// show export on desktop
+if(window.innerWidth >= 600 && db.length > 0){
+  document.getElementById('exportWrap').style.display='block';
+}
+</script>
+</body>
+</html>
